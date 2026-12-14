@@ -1,0 +1,51 @@
+---
+import "beercss/dist/cdn/settings/dark.min.css";
+import "beercss/dist/cdn/settings/global.min.css";
+import "beercss/dist/cdn/settings/light.min.css";
+import "beercss/dist/cdn/settings/reset.min.css";
+import "beercss/dist/cdn/settings/theme.min.css";
+import "beercss/dist/cdn/settings/font.min.css";
+import "beercss/dist/cdn/elements/all.min.css";
+import "beercss/dist/cdn/elements/selection.min.css";
+import "beercss/dist/cdn/helpers/all.min.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const icon = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2b2b2b" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={icon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem("mode");
+        var mode = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.body.classList.add(mode);
+      } catch (error) {}
+    </script>
+    <slot />
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+import TopBar from "../components/TopBar.astro";
+import OutputCard from "../components/OutputCard.astro";
+import SoundPanel from "../components/SoundPanel.astro";
+import MicPanel from "../components/MicPanel.astro";
+---
+
+<Layout
+  title="Sonance - Speaker, Headphone and Microphone Tester"
+  description="Test speakers, headphones and microphones in your browser. Channel checks, tone generator, frequency sweep, stereo imaging, phase check and live microphone analysis."
+>
+  <Navigation position="left" />
+  <TopBar />
+  <main class="responsive">
+    <OutputCard />
+    <SoundPanel />
+    <MicPanel />
+    <div class="large-space"></div>
+  </main>
+  <Navigation position="bottom" />
+  <div class="snackbar" id="snackbar">
+    <i>info</i>
+    <span class="max" id="snackbarText"></span>
+  </div>
+</Layout>

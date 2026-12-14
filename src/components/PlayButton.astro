@@ -1,0 +1,15 @@
+---
+interface Props {
+  play: string;
+  label: string;
+  arg?: string;
+  icon?: string;
+}
+
+const { play, label, arg, icon = "play_arrow" } = Astro.props;
+---
+
+<button class="large fill" data-play={play} data-arg={arg} data-icon={icon}>
+  <i>{icon}</i>
+  <span>{label}</span>
+</button>

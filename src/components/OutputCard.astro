@@ -1,0 +1,34 @@
+---
+import Card from "./Card.astro";
+---
+
+<Card id="output" icon="volume_up" title="Output" hint="Shared by all playback tests." shape="sided-cookie12">
+  <div class="grid">
+    <div class="s12 m4 stack">
+      <label class="slider medium">
+        <input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume" />
+        <span></span>
+      </label>
+      <div class="small-text">Volume <b id="volumeText">40%</b></div>
+    </div>
+    <div class="s12 m4">
+      <div class="field label suffix border round">
+        <select id="signal">
+          <option value="tone">1 kHz tone</option>
+          <option value="pink">Pink noise</option>
+          <option value="white">White noise</option>
+          <option value="brown">Brown noise</option>
+        </select>
+        <label>Test signal</label>
+        <i>arrow_drop_down</i>
+      </div>
+    </div>
+    <div class="s12 m4" id="outputDevice" hidden>
+      <div class="field label suffix border round">
+        <select id="outputSelect"></select>
+        <label>Output device</label>
+        <i>arrow_drop_down</i>
+      </div>
+    </div>
+  </div>
+</Card>

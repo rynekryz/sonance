@@ -1,0 +1,82 @@
+---
+import Card from "./Card.astro";
+
+const options = [
+  { id: "echo", label: "Echo cancellation", checked: true },
+  { id: "noise", label: "Noise suppression", checked: true },
+  { id: "agc", label: "Auto gain control", checked: true },
+];
+---
+
+<div class="grid" data-panel="mic" hidden>
+  <div class="s12 m6">
+    <Card icon="mic" title="Input" hint="Choose a microphone and processing options.">
+      <div class="stack">
+        <div class="field label suffix border round">
+          <select id="micDevice">
+            <option value="">Default microphone</option>
+          </select>
+          <label>Input device</label>
+          <i>arrow_drop_down</i>
+        </div>
+        {
+          options.map((o) => (
+            <nav>
+              <div class="max">{o.label}</div>
+              <label class="switch">
+                <input type="checkbox" id={o.id} checked={o.checked} />
+                <span></span>
+              </label>
+            </nav>
+          ))
+        }
+        <nav>
+          <button class="large" id="micToggle">
+            <i>mic</i>
+            <span>Start microphone</span>
+          </button>
+        </nav>
+      </div>
+    </Card>
+  </div>
+
+  <div class="s12 m6">
+    <Card icon="hearing" title="Level" hint="Live input level, waveform and spectrum." shape="sided-cookie7">
+      <div class="stack">
+        <nav>
+          <h4 class="readout max" id="db">-∞ dB</h4>
+          <div class="chip" id="micStatus">Idle</div>
+        </nav>
+        <div class="meter">
+          <div class="meter-bar" id="meterBar"></div>
+          <div class="meter-peak" id="meterPeak"></div>
+        </div>
+        <div class="small-text">Peak <b class="readout" id="peak">-∞ dB</b></div>
+        <canvas class="scope" id="wave"></canvas>
+        <canvas class="scope" id="spectrum"></canvas>
+        <nav class="wrap tiny-space" id="micInfo"></nav>
+        <nav>
+          <div class="max">Monitor through output</div>
+          <label class="switch">
+            <input type="checkbox" id="monitor" />
+            <span></span>
+          </label>
+        </nav>
+      </div>
+    </Card>
+  </div>
+
+  <div class="s12">
+    <Card icon="fiber_manual_record" title="Record and playback" hint="Record up to 15 seconds and play it back." shape="sided-cookie6">
+      <div class="stack">
+        <nav>
+          <button class="large fill" id="record" disabled>
+            <i>fiber_manual_record</i>
+            <span>Record</span>
+          </button>
+        </nav>
+        <audio id="player" controls hidden></audio>
+      </div>
+    </Card>
+  </div>
+</div>

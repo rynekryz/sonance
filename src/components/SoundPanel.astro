@@ -1,0 +1,118 @@
+---
+import Card from "./Card.astro";
+import PlayButton from "./PlayButton.astro";
+
+const presets = [
+  { hz: 60, label: "60 Hz" },
+  { hz: 250, label: "250 Hz" },
+  { hz: 1000, label: "1 kHz" },
+  { hz: 4000, label: "4 kHz" },
+  { hz: 12000, label: "12 kHz" },
+];
+
+const waves = [
+  { id: "sine", label: "Sine" },
+  { id: "square", label: "Square" },
+  { id: "sawtooth", label: "Saw" },
+  { id: "triangle", label: "Triangle" },
+];
+
+const bass = [30, 50, 80, 120];
+---
+
+<div class="grid" data-panel="sound">
+  <div class="s12 m7 bento-tall">
+    <Card icon="graphic_eq" title="Tone generator" hint="Logarithmic, 20 Hz to 20 kHz." shape="sided-cookie7">
+      <div class="stack">
+        <h4 class="readout" id="freqText">1.00 kHz</h4>
+        <label class="slider medium">
+          <input id="freq" type="range" min="0" max="1000" value="566" aria-label="Frequency" />
+          <span></span>
+        </label>
+        <nav class="wrap tiny-space">
+          {presets.map((p) => <button class="chip" data-preset={p.hz}>{p.label}</button>)}
+        </nav>
+        <nav class="group connected wrap" id="waves">
+          {waves.map((w, i) => <button class:list={[{ active: i === 0 }]} data-wave={w.id}>{w.label}</button>)}
+        </nav>
+        <nav>
+          <PlayButton play="tone" label="Play tone" />
+        </nav>
+      </div>
+    </Card>
+  </div>
+
+  <div class="s12 m5">
+    <Card icon="speaker" title="Channel test" hint="Confirm each speaker or ear plays and is wired correctly.">
+      <nav class="wrap">
+        <PlayButton play="channel" arg="left" label="Left" icon="arrow_back" />
+        <PlayButton play="channel" arg="both" label="Both" icon="swap_horiz" />
+        <PlayButton play="channel" arg="right" label="Right" icon="arrow_forward" />
+      </nav>
+    </Card>
+  </div>
+
+  <div class="s12 m5">
+    <Card icon="vibration" title="Bass response" hint="Low sine tones for subwoofer checks." shape="sided-cookie6">
+      <nav class="wrap tiny-space">
+        {bass.map((hz) => <PlayButton play="bass" arg={String(hz)} label={`${hz} Hz`} icon="vibration" />)}
+      </nav>
+    </Card>
+  </div>
+
+  <div class="s12 m7 bento-tall">
+    <Card icon="equalizer" title="Frequency sweep" hint="Listen for rattles, dropouts and cutoffs." shape="sided-cookie9">
+      <div class="stack">
+        <div class="grid">
+          <div class="s6 m4">
+            <div class="field label border round">
+              <input id="sweepFrom" type="number" min="20" max="20000" value="20" placeholder=" " />
+              <label>From Hz</label>
+            </div>
+          </div>
+          <div class="s6 m4">
+            <div class="field label border round">
+              <input id="sweepTo" type="number" min="20" max="20000" value="20000" placeholder=" " />
+              <label>To Hz</label>
+            </div>
+          </div>
+          <div class="s12 m4">
+            <div class="field label suffix border round">
+              <select id="sweepTime">
+                <option value="5">5 s</option>
+                <option value="10" selected>10 s</option>
+                <option value="20">20 s</option>
+                <option value="30">30 s</option>
+              </select>
+              <label>Time</label>
+              <i>arrow_drop_down</i>
+            </div>
+          </div>
+        </div>
+        <h4 class="readout" id="sweepText">0 Hz</h4>
+        <progress class="wavy" id="sweepBar" value="0" max="1"></progress>
+        <nav>
+          <PlayButton play="sweep" label="Start sweep" />
+        </nav>
+      </div>
+    </Card>
+  </div>
+
+  <div class="s12 m5">
+    <Card icon="hearing" title="Stereo imaging" hint="The sound should glide smoothly from ear to ear." shape="sided-cookie7">
+      <nav class="wrap">
+        <PlayButton play="pan" label="Pan sweep" icon="trending_flat" />
+        <PlayButton play="alternate" label="Alternate" icon="swap_horiz" />
+      </nav>
+    </Card>
+  </div>
+
+  <div class="s12 m5">
+    <Card icon="waves" title="Phase check" hint="In phase sounds centered, out of phase sounds hollow and wide." shape="sided-cookie6">
+      <nav class="wrap">
+        <PlayButton play="phase" arg="in" label="In phase" icon="compare_arrows" />
+        <PlayButton play="phase" arg="out" label="Out of phase" icon="compare_arrows" />
+      </nav>
+    </Card>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  hint?: string;
+  shape?: string;
+  id?: string;
+}
+
+const { icon, title, hint, shape = "sided-cookie9", id } = Astro.props;
+---
+
+<article class="round" id={id}>
+  <nav class="card-head">
+    <div class={`shape tiny ${shape}`}><i>{icon}</i></div>
+    <div class="max">
+      <h6>{title}</h6>
+      {hint && <p class="small-text">{hint}</p>}
+    </div>
+  </nav>
+  <slot />
+</article>

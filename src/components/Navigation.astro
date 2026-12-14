@@ -1,0 +1,21 @@
+---
+import { tabs } from "../data/tabs";
+
+interface Props {
+  position: "left" | "bottom";
+}
+
+const { position } = Astro.props;
+const classes = position === "left" ? "left m l" : "bottom s";
+---
+
+<nav class={classes}>
+  {
+    tabs.map((tab) => (
+      <a href={`#${tab.id}`} data-tab={tab.id}>
+        <i>{tab.icon}</i>
+        <span>{tab.label}</span>
+      </a>
+    ))
+  }
+</nav>
