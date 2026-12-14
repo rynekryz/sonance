@@ -8,7 +8,11 @@ GIT_ICON = """<path d="M32.0393 14.1884L24.1897 6.33941C24.0823 6.23181 23.9547 
 FONT_URL = "https://github.com/googlefonts/opensans/raw/main/fonts/ttf/OpenSans-Bold.ttf"
 
 def api(path):
-    req = urllib.request.Request("https://api.github.com" + path, headers={"User-Agent": "badges"})
+    headers = {"User-Agent": "badges", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request("https://api.github.com" + path, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
